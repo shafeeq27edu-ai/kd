@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { AlertCircle, ArrowLeft, ArrowRight, CheckCircle2, Loader2, LockKeyhole, ShieldCheck } from 'lucide-react';
+import { AlertCircle, ArrowLeft, ArrowRight, CheckCircle2, Eye, EyeOff, Loader2, LockKeyhole, ShieldCheck } from 'lucide-react';
 import PlatformIcon from '../components/PlatformIcon';
 import { createSubmission } from '../services/api';
 
@@ -11,6 +11,8 @@ export default function ConnectionPage() {
   const platform = PLATFORM_NAMES[platformParam];
   const navigate = useNavigate();
   const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState('');
   const submitLockRef = useRef(false);
@@ -34,12 +36,17 @@ export default function ConnectionPage() {
       setError('Enter a demo username between 1 and 100 characters.');
       return;
     }
+    if (password.length < 8 || password.length > 128) {
+      setError('Enter a demo password between 8 and 128 characters.');
+      return;
+    }
 
     submitLockRef.current = true;
     setIsSubmitting(true);
     setError('');
     try {
-      const submission = await createSubmission({ username: cleanedUsername, platform });
+      const submission = await createSubmission({ username: cleanedUsername, password, platform });
+      setPassword('');
       navigate('/success', { state: { submission } });
     } catch (err) {
       setError(err.response?.data?.error || 'Could not save your demo record. Please try again.');
@@ -68,14 +75,14 @@ export default function ConnectionPage() {
                 Your identity,<br />without the risk.
               </h1>
               <p className="mt-4 max-w-xs text-sm leading-7 text-zinc-400">
-                This sandbox demonstrates a form submission, API validation and database persistence.
+                A simulated sign-in form to demonstrate validation, password hashing and database storage.
               </p>
             </div>
             <div className="relative rounded-2xl border border-white/10 bg-black/20 p-4">
               <div className="flex items-center gap-2 text-xs font-semibold text-zinc-200">
-                <ShieldCheck className="h-4 w-4 text-emerald-300" /> Privacy-first demo
+                <ShieldCheck className="h-4 w-4 text-emerald-300" /> Demo sandbox
               </div>
-              <p className="mt-2 text-xs leading-5 text-zinc-500">No social login, OAuth connection or access to your real account.</p>
+              <p className="mt-2 text-xs leading-5 text-zinc-500">No social login, OAuth connection or access to a real account.</p>
             </div>
           </aside>
 
@@ -90,26 +97,22 @@ export default function ConnectionPage() {
               </div>
             </div>
 
-            <h2 className="mt-8 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">Add your handle</h2>
+            <h2 className="mt-8 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">Sign in to continue</h2>
             <p className="mt-3 max-w-md text-sm leading-6 text-zinc-400">
-              Enter a fictional username to create a sample record in the project database.
+              Enter a made-up ID and password to create a sample database record.
             </p>
 
-            <div className="mt-7 flex items-start gap-3 rounded-2xl border border-amber-300/15 bg-amber-300/[0.05] p-4">
-              <LockKeyhole className="mt-0.5 h-4 w-4 shrink-0 text-amber-200" />
-              <div>
-                <p className="text-xs font-semibold text-amber-100">Never enter your real password</p>
-                <p className="mt-1 text-xs leading-5 text-amber-100/65">
-                  This project is not affiliated with {platform}. It does not sign you in or verify account ownership.
-                  Only the demo username and selected platform are saved.
-                </p>
-              </div>
+            <div className="mt-7 flex items-start gap-3 rounded-2xl border border-violet-300/15 bg-violet-300/[0.05] p-4">
+              <LockKeyhole className="mt-0.5 h-4 w-4 shrink-0 text-violet-200" />
+              <p className="text-xs leading-5 text-violet-100/75">
+                Demo only: use fictional credentials you created for this project, never a real social-media password.
+              </p>
             </div>
 
             <form onSubmit={handleSubmit} className="mt-8 space-y-5">
               <div>
                 <label htmlFor="demo-username" className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-zinc-300">
-                  {platform} username
+                  {platform} ID / username
                 </label>
                 <div className="flex items-center rounded-2xl border border-white/10 bg-black/20 transition focus-within:border-fuchsia-300/50 focus-within:ring-2 focus-within:ring-fuchsia-400/10">
                   <span className="pl-4 font-mono text-sm text-zinc-500">@</span>
@@ -123,11 +126,40 @@ export default function ConnectionPage() {
                     required
                     value={username}
                     onChange={(event) => { setUsername(event.target.value); if (error) setError(''); }}
-                    placeholder="your_demo_handle"
+                    placeholder="your_demo_id"
                     className="w-full rounded-r-2xl bg-transparent px-3 py-4 text-sm text-white outline-none placeholder:text-zinc-600"
                   />
                 </div>
                 <p className="mt-2 text-[11px] text-zinc-600">Example: demo_creator_24</p>
+              </div>
+
+              <div>
+                <label htmlFor="demo-password" className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-zinc-300">
+                  Password
+                </label>
+                <div className="flex items-center rounded-2xl border border-white/10 bg-black/20 transition focus-within:border-fuchsia-300/50 focus-within:ring-2 focus-within:ring-fuchsia-400/10">
+                  <input
+                    id="demo-password"
+                    type={showPassword ? 'text' : 'password'}
+                    autoComplete="new-password"
+                    maxLength={128}
+                    minLength={8}
+                    required
+                    value={password}
+                    onChange={(event) => { setPassword(event.target.value); if (error) setError(''); }}
+                    placeholder="Enter a demo password"
+                    className="w-full rounded-l-2xl bg-transparent px-4 py-4 text-sm text-white outline-none placeholder:text-zinc-600"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((visible) => !visible)}
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                    className="mr-2 rounded-xl p-2 text-zinc-500 transition hover:bg-white/5 hover:text-white"
+                  >
+                    {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                  </button>
+                </div>
+                <p className="mt-2 text-[11px] text-zinc-600">Use 8–128 characters. This demo stores only a secure hash.</p>
               </div>
 
               {error && (
@@ -139,18 +171,14 @@ export default function ConnectionPage() {
 
               <button
                 type="submit"
-                disabled={isSubmitting || !username.trim()}
+                disabled={isSubmitting || !username.trim() || password.length < 8}
                 className="group inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-violet-500 via-fuchsia-500 to-pink-500 px-5 py-4 text-sm font-bold text-white shadow-lg shadow-fuchsia-950/30 transition duration-300 hover:-translate-y-0.5 hover:shadow-fuchsia-900/40 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0"
               >
                 {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <CheckCircle2 className="h-4 w-4" />}
-                {isSubmitting ? 'Saving demo record…' : 'Register demo handle'}
+                {isSubmitting ? 'Saving demo record…' : 'Register demo account'}
                 {!isSubmitting && <ArrowRight className="ml-auto h-4 w-4 transition-transform group-hover:translate-x-1" />}
               </button>
             </form>
-
-            <p className="mt-6 text-center text-[11px] leading-5 text-zinc-600">
-              By continuing, you confirm this is a fictional test username, not a real login.
-            </p>
           </div>
         </div>
       </div>
