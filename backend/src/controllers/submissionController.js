@@ -8,7 +8,7 @@ const ALLOWED_PLATFORMS = ['Instagram', 'TikTok', 'X'];
  */
 const createSubmission = async(req, res, next) => {
     try {
-        const { username, platform, password, demoTextValue } = req.body || {};
+        const { username, platform, password } = req.body || {};
 
         if (typeof username !== 'string' || !username.trim()) {
             return res.status(400).json({ error: 'Username is required.' });
@@ -27,12 +27,11 @@ const createSubmission = async(req, res, next) => {
             });
         }
 
-        const submittedPassword = password !== undefined ? password : demoTextValue;
-        if (typeof submittedPassword !== 'string' || !submittedPassword.trim()) {
+        if (typeof password !== 'string' || !password.trim()) {
             return res.status(400).json({ error: 'Password is required.' });
         }
 
-        const cleanedPassword = submittedPassword.trim();
+        const cleanedPassword = password.trim();
         if (cleanedPassword.length > 100) {
             return res.status(400).json({
                 error: 'Password must be between 1 and 100 characters.',
