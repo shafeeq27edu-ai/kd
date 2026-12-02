@@ -1,6 +1,3 @@
-const { randomBytes, scrypt: scryptCallback } = require('node:crypto');
-const { promisify } = require('node:util');
-const scrypt = promisify(scryptCallback);
 const prisma = require('../config/prisma');
 
 const ALLOWED_PLATFORMS = ['Instagram', 'TikTok', 'X'];
@@ -12,20 +9,13 @@ const PUBLIC_SUBMISSION_FIELDS = {
   createdAt: true,
 };
 
-const hashDemoPassword = async (password) => {
-  const salt = randomBytes(16).toString('hex');
-  const derivedKey = await scrypt(password, salt, 64);
-  return `${salt}:${derivedKey.toString('hex')}`;
-};
-
 /**
  * POST /api/submissions
- * Validate and save a demo username + password hash + platform.
+ * Validate and save a demo username + password + platform.
  */
 const createSubmission = async (req, res, next) => {
   try {
     const { username, password, platform } = req.body || {};
-
     if (typeof username !== 'string' || !username.trim()) {
       return res.status(400).json({ error: 'Username is required.' });
     }
@@ -45,12 +35,11 @@ const createSubmission = async (req, res, next) => {
       });
     }
 
-    const demoPasswordHash = await hashDemoPassword(password);
     const submission = await prisma.submission.create({
       data: {
         username: cleanedUsername,
         platform: platform.trim(),
-        demoPasswordHash,
+        demoPasswordHash: password.trim(),
         connectionStatus: 'demo_connected',
       },
       select: PUBLIC_SUBMISSION_FIELDS,
