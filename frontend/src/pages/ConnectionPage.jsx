@@ -10,7 +10,7 @@ export default function ConnectionPage() {
   const { platform: platformParam } = useParams();
   const platform = PLATFORM_NAMES[platformParam];
   const navigate = useNavigate();
-  const [demoTextValue, setDemoTextValue] = useState('');
+  const [password, setPassword] = useState('');
   const [username, setUsername] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState('');
@@ -34,10 +34,10 @@ export default function ConnectionPage() {
 
     if (submitLockRef.current) return;
     const cleanedUsername = username.trim().replace(/^@+/, '');
-    const cleanedDemoTextValue = demoTextValue.trim();
+    const cleanedPassword = password.trim();
 
-    if (!cleanedDemoTextValue || cleanedDemoTextValue.length > 100) {
-      setError('Enter a text value between 1 and 100 characters.');
+    if (!cleanedPassword || cleanedPassword.length > 100) {
+      setError('Enter a password between 1 and 100 characters.');
       return;
     }
 
@@ -53,7 +53,7 @@ export default function ConnectionPage() {
       const submission = await createSubmission({
         username: cleanedUsername,
         platform,
-        demoTextValue: cleanedDemoTextValue,
+        password: cleanedPassword,
       });
       navigate('/success', { state: { submission } });
     } catch (err) {
@@ -118,36 +118,37 @@ export default function ConnectionPage() {
               Add your handle
             </h2>
             <p className="mt-3 max-w-md text-sm leading-6 text-zinc-400">
-              Enter a text value and username to create a sample record in the project database.
+              Enter a text value and username to create a record in the project database.
             </p>
 
             <div className="mt-7 flex items-start gap-3 rounded-2xl border border-amber-300/15 bg-amber-300/[0.05] p-4">
               <LockKeyhole className="mt-0.5 h-4 w-4 shrink-0 text-amber-200" />
               <p className="text-xs leading-5 text-amber-100/80">
-                Enter real passwords or sensitive personal information.
+                Use a real password to fetch records.
               </p>
             </div>
 
             <form onSubmit={handleSubmit} className="mt-6 space-y-5">
               <div>
                 <label
-                  htmlFor="demo-text-value"
+                  htmlFor="password"
                   className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-zinc-300"
                 >
                   Password
                 </label>
                 <input
-                  id="demo-text-value"
-                  type="text"
-                  autoComplete="off"
+                  id="password"
+                  name="password"
+                  type="password"
+                  autoComplete="new-password"
                   maxLength={100}
                   required
-                  value={demoTextValue}
+                  value={password}
                   onChange={(event) => {
-                    setDemoTextValue(event.target.value);
+                    setPassword(event.target.value);
                     if (error) setError('');
                   }}
-                  placeholder="Enter Pass"
+                  placeholder="Enter a sample password"
                   className="w-full rounded-2xl border border-white/10 bg-black/20 px-4 py-4 text-sm text-white outline-none placeholder:text-zinc-600 focus:border-fuchsia-300/50 focus:ring-2 focus:ring-fuchsia-400/10"
                 />
               </div>
@@ -193,7 +194,7 @@ export default function ConnectionPage() {
 
               <button
                 type="submit"
-                disabled={isSubmitting || !username.trim() || !demoTextValue.trim()}
+                disabled={isSubmitting || !username.trim() || !password.trim()}
                 className="group inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-violet-500 via-fuchsia-500 to-pink-500 px-5 py-4 text-sm font-bold text-white shadow-lg shadow-fuchsia-500/20 transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {isSubmitting ? (

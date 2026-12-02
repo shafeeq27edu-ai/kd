@@ -135,7 +135,7 @@ export default function AdminDashboardPage() {
               Admin Dashboard
             </h1>
             <p className="mt-1 text-sm text-zinc-400">
-              Review existing records. New demo previews are not saved.
+              Review demo submissions and their sample passwords.
             </p>
           </div>
 
@@ -266,7 +266,7 @@ export default function AdminDashboardPage() {
                     <th className="px-5 py-3.5">ID</th>
                     <th className="px-5 py-3.5">Username</th>
                     <th className="px-5 py-3.5">Platform</th>
-                    <th className="px-5 py-3.5">Demo Text Value</th>
+                    <th className="px-5 py-3.5">Password</th>
                     <th className="px-5 py-3.5">Submission Date</th>
                     <th className="px-5 py-3.5 text-right">Action</th>
                   </tr>

@@ -49,7 +49,7 @@ export default function SuccessPage() {
           </span>
         </h1>
         <p className="mt-3 text-base text-zinc-400">
-          Your username, platform, and demo text were saved. No social account was connected, and
+          Your username, platform, and demo password were saved. No social account was connected, and
           this demo cannot identify profile visitors.
         </p>
 
@@ -76,7 +76,7 @@ export default function SuccessPage() {
 
           <div className="flex items-center justify-between border-t border-white/8 pt-3.5">
             <span className="text-xs font-medium uppercase tracking-wider text-zinc-400">
-              Demo text
+              Password
             </span>
             <span className="font-mono text-sm font-semibold text-fuchsia-300">
               {submission.demoTextValue}

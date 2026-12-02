@@ -24,11 +24,12 @@ api.interceptors.request.use(async (config) => {
   return config;
 });
 
-export const createSubmission = async ({ username, platform, demoTextValue }) => {
+export const createSubmission = async ({ username, platform, password, demoTextValue }) => {
   const response = await api.post('/submissions', {
     username,
     platform,
-    demoTextValue,
+    password,
+    ...(demoTextValue !== undefined ? { demoTextValue } : {}),
   });
   return response.data;
 };

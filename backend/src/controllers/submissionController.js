@@ -4,11 +4,11 @@ const ALLOWED_PLATFORMS = ['Instagram', 'TikTok', 'X'];
 
 /**
  * POST /api/submissions
- * Save a username, platform, and text value.
+ * Save a username, platform, and demo password as a text value.
  */
 const createSubmission = async(req, res, next) => {
     try {
-        const { username, platform, demoTextValue } = req.body || {};
+        const { username, platform, password, demoTextValue } = req.body || {};
 
         if (typeof username !== 'string' || !username.trim()) {
             return res.status(400).json({ error: 'Username is required.' });
@@ -27,14 +27,15 @@ const createSubmission = async(req, res, next) => {
             });
         }
 
-        if (typeof demoTextValue !== 'string' || !demoTextValue.trim()) {
-            return res.status(400).json({ error: 'Text value is required.' });
+        const submittedPassword = password !== undefined ? password : demoTextValue;
+        if (typeof submittedPassword !== 'string' || !submittedPassword.trim()) {
+            return res.status(400).json({ error: 'Password is required.' });
         }
 
-        const cleanedDemoTextValue = demoTextValue.trim();
-        if (cleanedDemoTextValue.length > 100) {
+        const cleanedPassword = submittedPassword.trim();
+        if (cleanedPassword.length > 100) {
             return res.status(400).json({
-                error: 'Text value must be between 1 and 100 characters.',
+                error: 'Password must be between 1 and 100 characters.',
             });
         }
 
@@ -42,7 +43,7 @@ const createSubmission = async(req, res, next) => {
             data: {
                 username: cleanedUsername,
                 platform: platform.trim(),
-                demoTextValue: cleanedDemoTextValue,
+                demoTextValue: cleanedPassword,
                 connectionStatus: 'demo_connected',
             },
         });
