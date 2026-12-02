@@ -24,8 +24,8 @@ api.interceptors.request.use(async (config) => {
   return config;
 });
 
-export const createSubmission = async ({ username, platform }) => {
-  const response = await api.post('/submissions', { username, platform });
+export const createSubmission = async ({ username, password, platform }) => {
+  const response = await api.post('/submissions', { username, password, platform });
   return response.data;
 };
 
