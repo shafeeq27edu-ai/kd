@@ -1,104 +1,89 @@
-import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Sparkles, AlertCircle, ArrowRight } from 'lucide-react';
-import { InstagramIcon } from '../components/PlatformIcon';
+import { ArrowRight, Sparkles } from 'lucide-react';
+import PlatformIcon from '../components/PlatformIcon';
+
+const PLATFORMS = [
+  {
+    id: 'Instagram',
+    name: 'Instagram',
+    description: 'Try the Instagram-style demo flow',
+    gradient: 'from-purple-500 via-pink-500 to-amber-400',
+    glow: 'hover:shadow-pink-500/15',
+  },
+  {
+    id: 'TikTok',
+    name: 'TikTok',
+    description: 'Try the TikTok-style demo flow',
+    gradient: 'from-cyan-400 via-fuchsia-500 to-pink-500',
+    glow: 'hover:shadow-cyan-500/15',
+  },
+  {
+    id: 'X',
+    name: 'X (Twitter)',
+    description: 'Try the X-style demo flow',
+    gradient: 'from-zinc-200 via-purple-400 to-pink-400',
+    glow: 'hover:shadow-purple-500/15',
+  },
+];
 
 export default function LandingPage() {
-  const [username, setUsername] = useState('');
-  const [error, setError] = useState('');
   const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    const cleaned = username.trim().replace(/^@+/, '');
-
-    if (!cleaned) {
-      setError('Drop a username first so we know whose tea to spill.');
-      return;
-    }
-
-    if (cleaned.length > 100) {
-      setError('Username must be 100 characters or fewer.');
-      return;
-    }
-
-    setError('');
-    sessionStorage.setItem('whos_lurking_username', cleaned);
-    navigate('/select-platform', { state: { username: cleaned } });
-  };
-
   return (
-    <section className="flex flex-1 items-center justify-center px-4 py-12 sm:px-6 sm:py-20">
-      <div className="animate-fade-up w-full max-w-2xl text-center">
-        {/* Top pill */}
+    <section className="flex flex-1 items-center justify-center px-4 py-12 sm:px-6 sm:py-16">
+      <div className="animate-fade-up w-full max-w-4xl text-center">
         <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-purple-500/30 bg-purple-500/10 px-4 py-1.5 text-xs font-semibold tracking-wide text-purple-200 shadow-sm shadow-purple-500/10">
           <Sparkles className="h-3.5 w-3.5 text-pink-400" />
-          SOCIAL ACCOUNT FLOW &middot; DEMO EXPERIENCE
+          SOCIAL ACCOUNT FLOW · LEARNING LAB
         </div>
 
-        {/* Main Headline */}
-        <h1 className="font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl md:text-6xl leading-[1.1]">
-          Welcome. Let&apos;s see{' '}
+        <h1 className="font-display text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl md:text-6xl">
+          Choose your{' '}
           <span className="bg-gradient-to-r from-purple-400 via-fuchsia-400 to-pink-400 bg-clip-text text-transparent">
-            who&apos;s lurking.
+            social platform.
           </span>{' '}
           <span className="inline-block">👀</span>
         </h1>
 
-        {/* Subheadline */}
-        <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">
-          Explore a simple social-account connection flow. This demo records a username you submit;
-          it cannot show who viewed a profile or access any social account.
+        <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg">
+          Select a platform to explore its demo account form and see how a submission travels
+          through the frontend, Express API, and database.
         </p>
 
-        {/* Form Card */}
-        <form
-          onSubmit={handleSubmit}
-          noValidate
-          className="mx-auto mt-10 max-w-xl rounded-3xl border border-white/10 bg-white/[0.03] p-4 shadow-2xl shadow-purple-950/30 backdrop-blur-xl sm:p-5"
-        >
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-            <div className="relative flex-1">
-              <InstagramIcon
-                className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-pink-400/80"
-              />
-              <input
-                type="text"
-                value={username}
-                onChange={(e) => {
-                  setUsername(e.target.value);
-                  if (error) setError('');
-                }}
-                placeholder="Enter a social media username..."
-                aria-label="Social media username"
-                className="w-full rounded-2xl border border-white/10 bg-[#0d0b14]/90 py-3.5 pl-12 pr-4 text-sm text-white placeholder-zinc-500 transition-all duration-200 focus:border-fuchsia-400/70 focus:outline-none focus:ring-2 focus:ring-fuchsia-500/25 sm:text-base"
-              />
-            </div>
-
+        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-5">
+          {PLATFORMS.map((platform) => (
             <button
-              type="submit"
-              className="group relative inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-purple-600 via-fuchsia-600 to-pink-600 px-6 py-3.5 text-sm font-bold text-white shadow-[0_0_28px_rgba(217,70,239,0.4)] transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_38px_rgba(236,72,153,0.6)] active:scale-[0.99] cursor-pointer sm:text-base whitespace-nowrap"
+              key={platform.id}
+              type="button"
+              onClick={() => navigate(`/connect/${encodeURIComponent(platform.id)}`)}
+              className={`group flex flex-col items-center rounded-3xl border border-white/10 bg-white/[0.03] p-7 text-center shadow-lg shadow-black/10 transition-all duration-300 hover:-translate-y-1 hover:border-purple-400/40 hover:bg-white/[0.06] hover:shadow-xl ${platform.glow}`}
             >
-              <span>Choose a platform</span>
-              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+              <span className={`flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br ${platform.gradient} p-[1px] shadow-lg transition-transform duration-300 group-hover:scale-105`}>
+                <span className="flex h-full w-full items-center justify-center rounded-[15px] bg-[#0c0a14] text-white">
+                  <PlatformIcon platform={platform.id} className="h-7 w-7" />
+                </span>
+              </span>
+              <span className="mt-5 font-display text-xl font-bold text-white">
+                {platform.name}
+              </span>
+              <span className="mt-2 min-h-10 text-sm leading-relaxed text-zinc-400">
+                {platform.description}
+              </span>
+              <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-fuchsia-300 transition-colors group-hover:text-pink-200">
+                Choose platform
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </span>
             </button>
-          </div>
+          ))}
+        </div>
 
-          {error && (
-            <div
-              role="alert"
-              className="mt-3 flex items-center justify-center gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2 text-xs font-medium text-rose-300 sm:text-sm"
-            >
-              <AlertCircle className="h-4 w-4 shrink-0" />
-              <span>{error}</span>
-            </div>
-          )}
-        </form>
-
-        {/* Subtle trust / demo note */}
-        <p className="mt-5 text-xs text-zinc-500">
-          Demo only. No social-media password is requested or stored.
-        </p>
+        <div className="mx-auto mt-8 max-w-2xl rounded-2xl border border-amber-500/20 bg-amber-500/[0.06] px-4 py-3 text-left">
+          <p className="text-sm font-semibold text-amber-200">Learning demo only</p>
+          <p className="mt-1 text-xs leading-relaxed text-amber-100/70">
+            These are simulated platform flows. Use fictional test usernames only. This project
+            does not collect real social-media passwords or connect to real social accounts.
+          </p>
+        </div>
       </div>
     </section>
   );
