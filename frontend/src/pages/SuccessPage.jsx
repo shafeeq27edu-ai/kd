@@ -1,10 +1,14 @@
 import { Link, useLocation } from 'react-router-dom';
 import { CheckCircle2, Home } from 'lucide-react';
 import PlatformIcon from '../components/PlatformIcon';
+import { useAuth } from '../auth/AuthProvider';
+import { AUTHORIZED_ADMIN_EMAIL } from '../services/supabase';
 
 export default function SuccessPage() {
   const location = useLocation();
   const submission = location.state?.submission;
+  const { user } = useAuth();
+  const isAuthorizedAdmin = user?.email?.trim().toLowerCase() === AUTHORIZED_ADMIN_EMAIL;
 
   if (!submission) {
     return (
@@ -90,6 +94,15 @@ export default function SuccessPage() {
             Return to Homepage
           </Link>
 
+          {isAuthorizedAdmin && (
+            <Link
+              to="/admin"
+              className="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-5 py-3.5 text-sm font-semibold text-zinc-300 transition-colors hover:border-purple-400/40 hover:bg-white/10 hover:text-white"
+            >
+              <ShieldCheck className="h-4 w-4" />
+              View in Admin
+            </Link>
+          )}
         </div>
       </div>
     </section>
