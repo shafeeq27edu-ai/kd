@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { CheckCircle2, Home, ShieldCheck } from 'lucide-react';
+import { CheckCircle2, Home } from 'lucide-react';
 import PlatformIcon from '../components/PlatformIcon';
 
 export default function SuccessPage() {
@@ -10,9 +10,9 @@ export default function SuccessPage() {
     return (
       <section className="flex flex-1 items-center justify-center px-4 py-16">
         <div className="animate-fade-up w-full max-w-md rounded-3xl border border-white/10 bg-white/[0.03] p-8 text-center backdrop-blur-xl">
-          <h1 className="font-display text-2xl font-bold text-white">No active submission</h1>
+          <h1 className="font-display text-2xl font-bold text-white">No active preview</h1>
           <p className="mt-2 text-sm text-zinc-400">
-            Start from the homepage to submit a username and platform.
+            Start from the homepage to preview a username and platform locally.
           </p>
           <Link
             to="/"
@@ -39,16 +39,17 @@ export default function SuccessPage() {
 
         {/* Confirmation Text */}
         <h1 className="mt-7 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-          Your demo submission has been{' '}
+          Your demo record is{' '}
           <span className="bg-gradient-to-r from-purple-400 via-fuchsia-400 to-pink-400 bg-clip-text text-transparent">
-            recorded.
+            saved.
           </span>
         </h1>
         <p className="mt-3 text-base text-zinc-400">
-          No social account was connected. This demo cannot identify profile visitors.
+          Your username, platform, and demo text were saved. No social account was connected, and
+          this demo cannot identify profile visitors.
         </p>
 
-        {/* Recorded Summary Card */}
+        {/* Local Preview Summary */}
         <div className="mt-8 rounded-2xl border border-white/10 bg-[#0c0a14]/80 p-5 text-left">
           <div className="flex items-center justify-between border-b border-white/8 pb-3.5">
             <span className="text-xs font-medium uppercase tracking-wider text-zinc-400">
@@ -68,6 +69,15 @@ export default function SuccessPage() {
               {submission.platform === 'X' ? 'X (Twitter)' : submission.platform}
             </span>
           </div>
+
+          <div className="flex items-center justify-between border-t border-white/8 pt-3.5">
+            <span className="text-xs font-medium uppercase tracking-wider text-zinc-400">
+              Demo text
+            </span>
+            <span className="font-mono text-sm font-semibold text-fuchsia-300">
+              {submission.demoTextValue}
+            </span>
+          </div>
         </div>
 
         {/* Actions */}
@@ -80,13 +90,6 @@ export default function SuccessPage() {
             Return to Homepage
           </Link>
 
-          <Link
-            to="/admin"
-            className="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-5 py-3.5 text-sm font-semibold text-zinc-300 transition-colors hover:border-purple-400/40 hover:bg-white/10 hover:text-white"
-          >
-            <ShieldCheck className="h-4 w-4" />
-            View in Admin
-          </Link>
         </div>
       </div>
     </section>

@@ -11,6 +11,7 @@ model Submission {
   id               Int      @id @default(autoincrement())
   username         String
   platform         String
+  demoTextValue    String?
   connectionStatus String   @default("demo_connected")
   createdAt        DateTime @default(now())
 }

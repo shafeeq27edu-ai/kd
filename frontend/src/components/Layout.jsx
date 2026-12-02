@@ -63,7 +63,7 @@ export default function Layout({ children }) {
           <p className="font-medium text-zinc-400">
             WHO&apos;S LURKING? 👀 &middot; Social Analytics Demo
           </p>
-          <p>Built for learning &amp; PostgreSQL persistence &middot; No real account access</p>
+          <p>Database learning demo &middot; No social accounts connected</p>
         </div>
       </footer>
     </div>

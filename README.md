@@ -1,6 +1,6 @@
 # WHO'S LURKING? 👀
 
-A full-stack demo web application built with **React, Vite, Tailwind CSS, Node.js, Express, Prisma ORM, and PostgreSQL**. Visitors can enter a social username, select Instagram, TikTok, or X, and save a clearly labelled demo submission to PostgreSQL. The single authorized administrator can view, search, filter, and delete those records from the protected `/admin` dashboard.
+A full-stack demo web application built with **React, Vite, Tailwind CSS, Node.js, Express, Prisma ORM, and PostgreSQL**. Visitors can submit a username, platform, and synthetic `demo-` text value for database practice. No social-media password is requested or stored.
 
 > **Disclaimer:** This is a learning/demo project. It does **not** connect to real social media accounts, collect social-media passwords, or identify profile visitors. Platform OAuth is not configured in this project.
 
@@ -158,10 +158,10 @@ The React app will start on `http://localhost:5173`.
 
 1. In Supabase Auth, create the administrator account `shafeeq27.edu@gmail.com`; public signup is not needed. Configure email/password sign-in and confirm the account as required by your project settings.
 2. Set `SUPABASE_URL` and `SUPABASE_ANON_KEY` in the backend environment, and the matching `VITE_` variables in the frontend environment.
-3. Run [`backend/prisma/rls.sql`](./backend/prisma/rls.sql) in the Supabase SQL editor if clients will access the `Submission` table through Supabase. It permits public inserts and limits authenticated reads/updates/deletes to the authorized admin email.
-4. Admin API reads, stats, and deletes also require a Supabase bearer token verified on the backend. Visitor submission creation is intentionally public. Only username, platform, server-generated timestamp, and server-assigned `demo_connected` status are stored.
+3. Run [`backend/prisma/rls.sql`](./backend/prisma/rls.sql) in the Supabase SQL editor if clients will access the `Submission` table through Supabase. It limits authenticated reads/updates/deletes to the authorized admin email and does not permit public inserts.
+4. Admin API reads, stats, and deletes require a Supabase bearer token verified on the backend. Public demo submissions save the username, platform, and synthetic `demo-` text value. Never enter real passwords or sensitive information.
 
-The admin UI restores Supabase's persisted session across refreshes and redirects signed-out or unauthorized users to `/admin/login`. Platform selection opens a username-only demo connection page. OAuth is not enabled unless provider credentials and an appropriately configured OAuth flow are added; the demo never requests a social password.
+The admin UI restores Supabase's persisted session across refreshes and redirects signed-out or unauthorized users to `/admin/login`. Platform selection opens a demo connection page. OAuth is not enabled unless provider credentials and an appropriately configured OAuth flow are added.
 
 ---
 
@@ -170,7 +170,7 @@ The admin UI restores Supabase's persisted session across refreshes and redirect
 | Method | Endpoint | Purpose |
 | :--- | :--- | :--- |
 | `GET` | `/api/health` | Check server & PostgreSQL connection |
-| `POST` | `/api/submissions` | Publicly save a `{ username, platform }` demo submission |
+| `POST` | `/api/submissions` | Save a `{ username, platform, demoTextValue }` demo record; `demoTextValue` must start with `demo-` |
 | `GET` | `/api/submissions` | **Admin token required.** Retrieve records (supports `?search=` and `?platform=`) |
 | `GET` | `/api/submissions/:id` | **Admin token required.** Retrieve a record |
 | `GET` | `/api/stats` | **Admin token required.** Return total and per-platform counts |

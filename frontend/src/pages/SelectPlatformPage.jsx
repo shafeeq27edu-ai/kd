@@ -30,8 +30,7 @@ const PLATFORMS = [
 export default function SelectPlatformPage() {
   const location = useLocation();
   const navigate = useNavigate();
-  const initialUsername =
-    location.state?.username || sessionStorage.getItem('whos_lurking_username') || '';
+  const initialUsername = location.state?.username || '';
 
   useEffect(() => {
     if (!initialUsername) {
@@ -67,7 +66,7 @@ export default function SelectPlatformPage() {
           <h1 className="font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl md:text-5xl">
             Choose a platform for your{' '}
             <span className="bg-gradient-to-r from-purple-400 via-fuchsia-400 to-pink-400 bg-clip-text text-transparent">
-              demo submission.
+              demo record.
             </span>
           </h1>
           <p className="mt-3 text-base text-zinc-400 sm:text-lg">
@@ -109,7 +108,7 @@ export default function SelectPlatformPage() {
         </div>
 
         <p className="mt-8 text-center text-xs text-zinc-500">
-          Demo mode only. No social-media password is requested or stored.
+          Demo connection flow · Submissions are saved for database practice.
         </p>
       </div>
     </section>

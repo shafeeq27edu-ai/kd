@@ -9,7 +9,7 @@ const requireAdmin = require('../middleware/requireAdmin');
 
 const router = express.Router();
 
-// Public visitor submission endpoint
+// Public demo submissions accept only synthetic demo text values.
 router.post('/', createSubmission);
 
 // Protected admin endpoints

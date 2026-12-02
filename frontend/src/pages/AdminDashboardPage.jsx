@@ -129,13 +129,13 @@ export default function AdminDashboardPage() {
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-purple-500/30 bg-purple-500/10 px-3 py-1 text-xs font-semibold text-purple-300">
               <Database className="h-3.5 w-3.5" />
-              Protected Live Records
+              Historical Records
             </div>
             <h1 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-white">
               Admin Dashboard
             </h1>
             <p className="mt-1 text-sm text-zinc-400">
-              Monitor incoming handle submissions across Instagram, TikTok, and X.
+              Review existing records. New demo previews are not saved.
             </p>
           </div>
 
@@ -266,6 +266,7 @@ export default function AdminDashboardPage() {
                     <th className="px-5 py-3.5">ID</th>
                     <th className="px-5 py-3.5">Username</th>
                     <th className="px-5 py-3.5">Platform</th>
+                    <th className="px-5 py-3.5">Demo Text Value</th>
                     <th className="px-5 py-3.5">Submission Date</th>
                     <th className="px-5 py-3.5 text-right">Action</th>
                   </tr>
@@ -287,6 +288,9 @@ export default function AdminDashboardPage() {
                           <PlatformIcon platform={item.platform} className="h-3.5 w-3.5" />
                           {item.platform === 'X' ? 'X (Twitter)' : item.platform}
                         </span>
+                      </td>
+                      <td className="px-5 py-4 font-mono text-xs text-fuchsia-200">
+                        {item.demoTextValue || '—'}
                       </td>
                       <td className="px-5 py-4 text-xs text-zinc-400 whitespace-nowrap">
                         {formatDate(item.createdAt)}

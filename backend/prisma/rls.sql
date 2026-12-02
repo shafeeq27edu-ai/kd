@@ -7,13 +7,6 @@ DROP POLICY IF EXISTS "Allow authorized admin select" ON public."Submission";
 DROP POLICY IF EXISTS "Allow authorized admin delete" ON public."Submission";
 DROP POLICY IF EXISTS "Allow authorized admin update" ON public."Submission";
 
--- Allow visitors to insert new submissions
-CREATE POLICY "Allow public insert submissions"
-  ON public."Submission"
-  FOR INSERT
-  TO anon, authenticated
-  WITH CHECK (true);
-
 -- Only the single authorized admin email can read submissions
 CREATE POLICY "Allow authorized admin select"
   ON public."Submission"

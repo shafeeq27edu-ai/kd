@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Sparkles, AlertCircle, ArrowRight } from 'lucide-react';
 import { InstagramIcon } from '../components/PlatformIcon';
@@ -7,6 +7,10 @@ export default function LandingPage() {
   const [username, setUsername] = useState('');
   const [error, setError] = useState('');
   const navigate = useNavigate();
+
+  useEffect(() => {
+    sessionStorage.removeItem('whos_lurking_username');
+  }, []);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -23,7 +27,6 @@ export default function LandingPage() {
     }
 
     setError('');
-    sessionStorage.setItem('whos_lurking_username', cleaned);
     navigate('/select-platform', { state: { username: cleaned } });
   };
 
@@ -47,8 +50,8 @@ export default function LandingPage() {
 
         {/* Subheadline */}
         <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">
-          Explore a simple social-account connection flow. This demo records a username you submit;
-          it cannot show who viewed a profile or access any social account.
+          Practice a demo connection flow. Only your username, platform, and demo text
+          are stored; this cannot show who viewed a profile or access a social account.
         </p>
 
         {/* Form Card */}
@@ -97,7 +100,7 @@ export default function LandingPage() {
 
         {/* Subtle trust / demo note */}
         <p className="mt-5 text-xs text-zinc-500">
-          Demo only. No social-media password is requested or stored.
+          Demo connection flow · No social account is connected.
         </p>
       </div>
     </section>
