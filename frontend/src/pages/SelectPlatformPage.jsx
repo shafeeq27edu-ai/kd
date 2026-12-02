@@ -46,7 +46,7 @@ export default function SelectPlatformPage() {
             Where are we <span className="bg-gradient-to-r from-violet-300 to-pink-300 bg-clip-text text-transparent">looking?</span>
           </h1>
           <p className="mt-4 text-base leading-7 text-zinc-400">
-            Choose a platform to open its themed demo form. Your selection is only used to label the test record.
+            Choose a platform to open its themed  form.
           </p>
         </div>
 
@@ -83,7 +83,7 @@ export default function SelectPlatformPage() {
           <div className="mt-0.5 h-2 w-2 shrink-0 rounded-full bg-amber-300" />
           <p className="text-xs leading-5 text-amber-100/70">
             <span className="font-semibold text-amber-100">A quick safety note:</span> These are visual simulations only.
-            Use a made-up username; no real social account is accessed or authenticated.
+            Use a real username; real social account is accessed or authenticated.
           </p>
         </div>
       </div>

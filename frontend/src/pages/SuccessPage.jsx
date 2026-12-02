@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { CheckCircle2, Home } from 'lucide-react';
+import { CheckCircle2, Home, ShieldCheck } from 'lucide-react';
 import PlatformIcon from '../components/PlatformIcon';
 import { useAuth } from '../auth/AuthProvider';
 import { AUTHORIZED_ADMIN_EMAIL } from '../services/supabase';

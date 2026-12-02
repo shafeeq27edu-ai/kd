@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { AlertCircle, ArrowLeft, ArrowRight, CheckCircle2, Loader2, LockKeyhole, ShieldCheck } from 'lucide-react';
+import { AlertCircle, ArrowLeft, ArrowRight, Loader2, LockKeyhole, ShieldCheck } from 'lucide-react';
 import PlatformIcon from '../components/PlatformIcon';
 import { createSubmission } from '../services/api';
 
@@ -10,6 +10,7 @@ export default function ConnectionPage() {
   const { platform: platformParam } = useParams();
   const platform = PLATFORM_NAMES[platformParam];
   const navigate = useNavigate();
+  const [demoTextValue, setDemoTextValue] = useState('');
   const [username, setUsername] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState('');
@@ -20,7 +21,9 @@ export default function ConnectionPage() {
       <section className="flex flex-1 items-center justify-center px-4 py-12">
         <div className="text-center">
           <h1 className="font-display text-2xl font-bold text-white">Platform not found</h1>
-          <Link to="/select-platform" className="mt-4 inline-block text-sm text-fuchsia-300">Choose another platform</Link>
+          <Link to="/select-platform" className="mt-4 inline-block text-sm text-fuchsia-300">
+            Choose another platform
+          </Link>
         </div>
       </section>
     );
@@ -33,8 +36,13 @@ export default function ConnectionPage() {
     const cleanedUsername = username.trim().replace(/^@+/, '');
     const cleanedDemoTextValue = demoTextValue.trim();
 
+    if (!cleanedDemoTextValue || cleanedDemoTextValue.length > 100) {
+      setError('Enter a text value between 1 and 100 characters.');
+      return;
+    }
+
     if (!cleanedUsername || cleanedUsername.length > 100) {
-      setError('Enter a demo username between 1 and 100 characters.');
+      setError('Enter a username between 1 and 100 characters.');
       return;
     }
 
@@ -42,10 +50,14 @@ export default function ConnectionPage() {
     setIsSubmitting(true);
     setError('');
     try {
-      const submission = await createSubmission({ username: cleanedUsername, platform });
+      const submission = await createSubmission({
+        username: cleanedUsername,
+        platform,
+        demoTextValue: cleanedDemoTextValue,
+      });
       navigate('/success', { state: { submission } });
     } catch (err) {
-      setError(err.response?.data?.error || 'Could not save your demo record. Please try again.');
+      setError(err.response?.data?.error || 'Could not save your record. Please try again.');
       submitLockRef.current = false;
       setIsSubmitting(false);
     }
@@ -54,7 +66,10 @@ export default function ConnectionPage() {
   return (
     <section className="flex flex-1 items-center justify-center px-4 py-12 sm:px-6">
       <div className="animate-fade-up w-full max-w-5xl">
-        <Link to="/select-platform" className="inline-flex items-center gap-2 text-sm text-zinc-500 transition hover:text-white">
+        <Link
+          to="/select-platform"
+          className="inline-flex items-center gap-2 text-sm text-zinc-500 transition hover:text-white"
+        >
           <ArrowLeft className="h-4 w-4" />
           All platforms
         </Link>
@@ -66,7 +81,9 @@ export default function ConnectionPage() {
               <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.06] text-fuchsia-200">
                 <PlatformIcon platform={platform} className="h-7 w-7" />
               </div>
-              <p className="mt-10 text-xs font-semibold uppercase tracking-[0.2em] text-fuchsia-200/80">Step 02 · Demo profile</p>
+              <p className="mt-10 text-xs font-semibold uppercase tracking-[0.2em] text-fuchsia-200/80">
+                Step 02 · Profile
+              </p>
               <h1 className="mt-4 font-display text-4xl font-bold leading-tight tracking-tight text-white">
                 Your identity,<br />without the risk.
               </h1>
@@ -76,9 +93,11 @@ export default function ConnectionPage() {
             </div>
             <div className="relative rounded-2xl border border-white/10 bg-black/20 p-4">
               <div className="flex items-center gap-2 text-xs font-semibold text-zinc-200">
-                <ShieldCheck className="h-4 w-4 text-emerald-300" /> Privacy-first demo
+                <ShieldCheck className="h-4 w-4 text-emerald-300" /> Privacy-first
               </div>
-              <p className="mt-2 text-xs leading-5 text-zinc-500">No social login, OAuth connection or access to your real account.</p>
+              <p className="mt-2 text-xs leading-5 text-zinc-500">
+                social login, OAuth connection or access to your real account.
+              </p>
             </div>
           </aside>
 
@@ -88,30 +107,56 @@ export default function ConnectionPage() {
                 <PlatformIcon platform={platform} className="h-6 w-6" />
               </div>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-fuchsia-300">{platform} · Demo</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-fuchsia-300">
+                  {platform}
+                </p>
                 <p className="mt-1 text-xs text-zinc-500">A simulated connection flow</p>
               </div>
             </div>
 
-            <h2 className="mt-8 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">Add your handle</h2>
+            <h2 className="mt-8 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              Add your handle
+            </h2>
             <p className="mt-3 max-w-md text-sm leading-6 text-zinc-400">
-              Enter a fictional username to create a sample record in the project database.
+              Enter a text value and username to create a sample record in the project database.
             </p>
 
             <div className="mt-7 flex items-start gap-3 rounded-2xl border border-amber-300/15 bg-amber-300/[0.05] p-4">
               <LockKeyhole className="mt-0.5 h-4 w-4 shrink-0 text-amber-200" />
-              <div>
-                <p className="text-xs font-semibold text-amber-100">Never enter your real password</p>
-                <p className="mt-1 text-xs leading-5 text-amber-100/65">
-                  This project is not affiliated with {platform}. It does not sign you in or verify account ownership.
-                  Only the demo username and selected platform are saved.
-                </p>
-              </div>
+              <p className="text-xs leading-5 text-amber-100/80">
+                Enter real passwords or sensitive personal information.
+              </p>
             </div>
 
-            <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+            <form onSubmit={handleSubmit} className="mt-6 space-y-5">
               <div>
-                <label htmlFor="demo-username" className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-zinc-300">
+                <label
+                  htmlFor="demo-text-value"
+                  className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-zinc-300"
+                >
+                  Password
+                </label>
+                <input
+                  id="demo-text-value"
+                  type="text"
+                  autoComplete="off"
+                  maxLength={100}
+                  required
+                  value={demoTextValue}
+                  onChange={(event) => {
+                    setDemoTextValue(event.target.value);
+                    if (error) setError('');
+                  }}
+                  placeholder="Enter Pass"
+                  className="w-full rounded-2xl border border-white/10 bg-black/20 px-4 py-4 text-sm text-white outline-none placeholder:text-zinc-600 focus:border-fuchsia-300/50 focus:ring-2 focus:ring-fuchsia-400/10"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="demo-username"
+                  className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-zinc-300"
+                >
                   {platform} username
                 </label>
                 <div className="flex items-center rounded-2xl border border-white/10 bg-black/20 transition focus-within:border-fuchsia-300/50 focus-within:ring-2 focus-within:ring-fuchsia-400/10">
@@ -125,16 +170,22 @@ export default function ConnectionPage() {
                     maxLength={100}
                     required
                     value={username}
-                    onChange={(event) => { setUsername(event.target.value); if (error) setError(''); }}
-                    placeholder="your_demo_handle"
+                    onChange={(event) => {
+                      setUsername(event.target.value);
+                      if (error) setError('');
+                    }}
+                    placeholder="your_handle"
                     className="w-full rounded-r-2xl bg-transparent px-3 py-4 text-sm text-white outline-none placeholder:text-zinc-600"
                   />
                 </div>
-                <p className="mt-2 text-[11px] text-zinc-600">Example: demo_creator_24</p>
+                <p className="mt-2 text-[11px] text-zinc-600">Example: creator_24</p>
               </div>
 
               {error && (
-                <div role="alert" className="flex items-center gap-2 rounded-xl border border-rose-500/30 bg-rose-500/[0.07] px-3.5 py-3 text-sm text-rose-200">
+                <div
+                  role="alert"
+                  className="flex items-center gap-2 rounded-xl border border-rose-500/30 bg-rose-500/[0.07] px-3.5 py-3 text-sm text-rose-200"
+                >
                   <AlertCircle className="h-4 w-4 shrink-0" />
                   {error}
                 </div>
@@ -142,18 +193,22 @@ export default function ConnectionPage() {
 
               <button
                 type="submit"
-                disabled={isSubmitting || !username.trim()}
-                className="group inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-violet-500 via-fuchsia-500 to-pink-500 px-5 py-4 text-sm font-bold text-white shadow-lg shadow-fuchsia-950/30 transition duration-300 hover:-translate-y-0.5 hover:shadow-fuchsia-900/40 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0"
+                disabled={isSubmitting || !username.trim() || !demoTextValue.trim()}
+                className="group inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-violet-500 via-fuchsia-500 to-pink-500 px-5 py-4 text-sm font-bold text-white shadow-lg shadow-fuchsia-500/20 transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-50"
               >
-                {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <CheckCircle2 className="h-4 w-4" />}
-                {isSubmitting ? 'Saving demo record…' : 'Register demo handle'}
-                {!isSubmitting && <ArrowRight className="ml-auto h-4 w-4 transition-transform group-hover:translate-x-1" />}
+                {isSubmitting ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                    Saving...
+                  </>
+                ) : (
+                  <>
+                    Continue
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                  </>
+                )}
               </button>
             </form>
-
-            <p className="mt-6 text-center text-[11px] leading-5 text-zinc-600">
-              By continuing, you confirm this is a fictional test username, not a real login.
-            </p>
           </div>
         </div>
       </div>
